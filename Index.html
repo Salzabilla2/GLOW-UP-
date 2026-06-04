@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Up Guide — Self Improvement</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #c8f135;
+    --black: #0d0d0d;
+    --white: #f5f5f0;
+    --yellow: #f5c842;
+    --pink: #ff6b8a;
+    --sky: #d6eaf8;
+    --gray: #e8e8e4;
+    --muted: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 14px; height: 14px;
+    background: var(--lime);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    mix-blend-mode: multiply;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 2px solid var(--black);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease;
+  }
+  body:hover .cursor { transform: translate(-50%, -50%); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; gap: 12px;
+    justify-content: center;
+    padding: 14px 20px;
+    background: rgba(245,245,240,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e0e0db;
+  }
+  nav a {
+    font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; color: var(--black);
+    border: 1.5px solid var(--black);
+    border-radius: 999px;
+    padding: 6px 16px;
+    transition: background 0.2s, color 0.2s, transform 0.15s;
+  }
+  nav a:hover {
+    background: var(--black); color: var(--lime);
+    transform: translateY(-2px);
+  }
+
+  /* SECTIONS */
+  section { padding: 80px 24px; max-width: 700px; margin: 0 auto; }
+  section.full { max-width: 100%; padding: 0; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    background: var(--sky);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 24px 80px;
+    max-width: 100%;
+  }
+  #hero .nav-spacing { height: 60px; }
+
+  .floating-tag {
+    position: absolute;
+    background: var(--white);
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 500;
+    box-shadow: 2px 3px 10px rgba(0,0,0,0.08);
+    animation: floatY 4s ease-in-out infinite;
+  }
+  .ft1 { top: 18%; left: 5%; animation-delay: 0s; background: var(--lime); }
+  .ft2 { top: 30%; right: 6%; animation-delay: 1s; }
+  .ft3 { bottom: 22%; left: 8%; animation-delay: 2s; }
+  .ft4 { top: 60%; right: 4%; animation-delay: 0.5s; background: var(--yellow); }
+  .ft5 { bottom: 14%; right: 14%; animation-delay: 1.5s; }
+
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px) rotate(-1deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
+  }
+
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+    background: var(--black); color: var(--lime);
+    padding: 4px 14px; border-radius: 999px;
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 18vw, 140px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    color: var(--black);
+  }
+  .hero-title .highlight {
+    color: var(--black);
+    background: var(--yellow);
+    padding: 0 8px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.75em;
+  }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 15px; line-height: 1.65;
+    max-width: 380px;
+    color: #444;
+  }
+  .hero-cta {
+    margin-top: 36px;
+    display: inline-block;
+    background: var(--black); color: var(--lime);
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 14px 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 4px 4px 0 var(--lime);
+  }
+  .hero-cta:hover { transform: translate(-3px,-3px); box-shadow: 7px 7px 0 var(--lime); }
+
+  /* NOTE CARD */
+  .note-card {
+    background: var(--white);
+    border: 1.5px solid #ddd;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: 3px 4px 18px rgba(0,0,0,0.07);
+    font-size: 13px; line-height: 1.7;
+  }
+  .note-card .note-title {
+    font-weight: 700; font-size: 14px;
+    background: var(--yellow); display: inline-block;
+    padding: 1px 6px; border-radius: 4px; margin-bottom: 10px;
+  }
+  .note-card .dot-item {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 6px;
+  }
+  .note-card .dot { width: 14px; height: 14px; background: var(--yellow); border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+
+  /* SECTION HEADERS */
+  .sec-tag {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 10px;
+  }
+  .sec-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 10vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .sec-title em {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    background: var(--yellow);
+    padding: 0 6px;
+    font-size: 0.9em;
+    color: var(--black);
+  }
+  .sec-body {
+    font-size: 14px; line-height: 1.8; color: #444;
+    margin-top: 16px; max-width: 460px;
+  }
+
+  /* DAMAGE — step cards */
+  #damage { background: var(--white); }
+  .damage-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px; margin-top: 32px;
+  }
+  .damage-card {
+    background: var(--gray);
+    border-radius: 14px; padding: 22px 18px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .damage-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--black);
+    box-shadow: 4px 6px 0 var(--black);
+  }
+  .damage-card.active {
+    background: var(--black); color: var(--lime);
+    border-color: var(--black);
+  }
+  .damage-card.active .dc-label { color: var(--lime); }
+  .dc-emoji { font-size: 28px; margin-bottom: 10px; }
+  .dc-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .dc-title { font-family: 'Playfair Display', serif; font-size: 17px; margin: 4px 0 8px; font-weight: 700; }
+  .dc-body { font-size: 12px; line-height: 1.65; color: #555; }
+  .damage-card.active .dc-body { color: #ccc; }
+
+  /* AURA CLEANSE */
+  #aura { background: var(--sky); max-width: 100%; padding: 80px 24px; }
+  #aura .inner { max-width: 700px; margin: 0 auto; }
+  .aura-list { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .aura-item {
+    background: var(--white);
+    border-radius: 14px; padding: 20px 22px;
+    display: flex; gap: 16px; align-items: flex-start;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+  .aura-item:hover {
+    border-color: var(--black);
+    transform: translateX(6px);
+    box-shadow: -4px 4px 0 var(--lime);
+  }
+  .aura-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px; line-height: 1; color: var(--lime);
+    -webkit-text-stroke: 1.5px var(--black);
+    flex-shrink: 0; width: 42px;
+  }
+  .aura-text h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .aura-text p { font-size: 13px; color: #555; line-height: 1.65; }
+  .aura-pill {
+    display: inline-block;
+    background: var(--yellow); color: var(--black);
+    font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+    padding: 2px 10px; border-radius: 999px; margin-top: 6px;
+  }
+
+  /* FORMULA */
+  #formula { background: var(--black); color: var(--white); max-width: 100%; padding: 80px 24px; }
+  #formula .inner { max-width: 700px; margin: 0 auto; }
+  #formula .sec-title em { background: var(--lime); }
+  #formula .sec-body { color: #aaa; }
+
+  .formula-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px; margin-top: 32px;
+  }
+  .formula-card {
+    background: #1a1a1a;
+    border-radius: 14px; padding: 24px 20px;
+    border: 1.5px solid #333;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .formula-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--lime);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .formula-card:hover::before { transform: scaleX(1); }
+  .formula-card:hover { border-color: var(--lime); transform: translateY(-4px); }
+  .fc-icon { font-size: 30px; margin-bottom: 14px; }
+  .fc-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .fc-body { font-size: 12px; color: #888; line-height: 1.7; }
+  .fc-tag {
+    display: inline-block; margin-top: 12px;
+    background: var(--lime); color: var(--black);
+    font-size: 10px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+    letter-spacing: 0.05em;
+  }
+
+  /* SERVE */
+  #serve { background: var(--lime); max-width: 100%; padding: 80px 24px; }
+  #serve .inner { max-width: 700px; margin: 0 auto; }
+  #serve .sec-title em { background: var(--black); color: var(--lime); }
+
+  .serve-steps {
+    margin-top: 36px; display: flex; flex-direction: column; gap: 0;
+    border: 1.5px solid var(--black); border-radius: 16px; overflow: hidden;
+  }
+  .serve-step {
+    display: flex; gap: 20px;
+    padding: 22px 24px;
+    border-bottom: 1.5px solid var(--black);
+    background: var(--white);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .serve-step:last-child { border-bottom: none; }
+  .serve-step:hover { background: var(--black); color: var(--lime); }
+  .serve-step:hover .ss-num { color: var(--lime); -webkit-text-stroke-color: var(--lime); }
+  .serve-step:hover .ss-body { color: #aaa; }
+  .ss-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px; line-height: 1;
+    -webkit-text-stroke: 1.5px var(--black);
+    color: transparent; flex-shrink: 0;
+  }
+  .ss-content h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .ss-body { font-size: 13px; color: #555; line-height: 1.7; }
+
+  /* CONGRATS */
+  #congrats {
+    background: var(--black);
+    color: var(--white);
+    min-height: 60vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    padding: 80px 24px;
+    max-width: 100%;
+  }
+  .congrats-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 14vw, 120px);
+    line-height: 1; letter-spacing: -0.02em;
+    color: var(--lime);
+  }
+  .congrats-sub {
+    font-size: 14px; color: #888; margin-top: 16px; max-width: 360px; line-height: 1.7;
+  }
+  .congrats-btn {
+    margin-top: 32px; display: inline-block;
+    background: var(--lime); color: var(--black);
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 14px 40px; border-radius: 999px;
+    box-shadow: 0 0 0 0 var(--lime);
+    animation: pulse 2.5s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200,241,53,0.6); }
+    50% { box-shadow: 0 0 0 16px rgba(200,241,53,0); }
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 500;
+    justify-content: center; align-items: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--white); border-radius: 20px;
+    padding: 36px 32px; max-width: 400px; width: 90%;
+    position: relative;
+    animation: popIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 14px; right: 18px;
+    font-size: 20px; cursor: pointer; background: none; border: none;
+    line-height: 1;
+  }
+  .modal-emoji { font-size: 44px; margin-bottom: 14px; }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+  .modal-body { font-size: 14px; line-height: 1.75; color: #444; }
+  .modal-tag {
+    display: inline-block; margin-top: 16px;
+    background: var(--yellow); color: var(--black);
+    font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 999px;
+    letter-spacing: 0.06em;
+  }
+
+  /* AFFIRMATION TICKER */
+  .ticker-wrap {
+    overflow: hidden; background: var(--lime);
+    border-top: 1.5px solid var(--black);
+    border-bottom: 1.5px solid var(--black);
+    padding: 10px 0;
+  }
+  .ticker {
+    display: flex; gap: 40px;
+    animation: tickerMove 20s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px; letter-spacing: 0.04em;
+    color: var(--black);
+  }
+  .ticker span.dot { color: var(--pink); }
+  @keyframes tickerMove {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 500px) {
+    .damage-grid, .formula-grid { grid-template-columns: 1fr; }
+    .floating-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="modalEmoji"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <span class="modal-tag" id="modalTag"></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero">home</a>
+  <a href="#damage">assess damage</a>
+  <a href="#aura">aura cleanse</a>
+  <a href="#formula">the formula</a>
+  <a href="#serve">start serving</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="full">
+  <div class="floating-tag ft1">✦ self improvement</div>
+  <div class="floating-tag ft2">your era starts now</div>
+  <div class="floating-tag ft3">🔥 glow up season</div>
+  <div class="floating-tag ft4">✦ main character</div>
+  <div class="floating-tag ft5">unapologetically you</div>
+
+  <span class="hero-eyebrow">your guide to becoming</span>
+  <h1 class="hero-title">
+    level<br>
+    <span class="highlight">up</span><br>
+    guide
+  </h1>
+  <p class="hero-sub">bukan soal tren. ini soal jadi versi terbaik dirimu. figure out what makes you feel unstoppable.</p>
+  <a href="#damage" class="hero-cta">mulai perjalananmu →</a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>YOU ARE THE MAIN CHARACTER</span><span class="dot">✦</span>
+    <span>YOUR GROWTH IS VALID</span><span class="dot">✦</span>
+    <span>PROGRESS OVER PERFECTION</span><span class="dot">✦</span>
+    <span>YOU BELONG IN THE ROOM</span><span class="dot">✦</span>
+    <span>CONSISTENCY IS SEXY</span><span class="dot">✦</span>
+    <span>YOU ARE THE MAIN CHARACTER</span><span class="dot">✦</span>
+    <span>YOUR GROWTH IS VALID</span><span class="dot">✦</span>
+    <span>PROGRESS OVER PERFECTION</span><span class="dot">✦</span>
+    <span>YOU BELONG IN THE ROOM</span><span class="dot">✦</span>
+    <span>CONSISTENCY IS SEXY</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- ASSESS DAMAGE -->
+<section id="damage">
+  <div class="reveal">
+    <p class="sec-tag">langkah 01</p>
+    <h2 class="sec-title">assess the <em>damage</em></h2>
+    <p class="sec-body">sebelum glow up, kita harus jujur dulu. what's holding you back? klik kartu di bawah untuk lihat solusinya.</p>
+  </div>
+  <div class="damage-grid reveal">
+    <div class="damage-card" onclick="openModal('😵‍💫','Overthinking Era','Pikiranmu terlalu banyak bekerja sampai lupa bertindak. Solusinya? Rule of 5 seconds — kalau kamu mau lakukan sesuatu, hitung 5-4-3-2-1 dan langsung action. Otak tidak sempat membuat alasan.','anti-paralisis')">
+      <div class="dc-emoji">😵‍💫</div>
+      <div class="dc-label">masalah 01</div>
+      <div class="dc-title">Overthinking Era</div>
+      <div class="dc-body">terlalu banyak pikir, kurang action. klik untuk solusi.</div>
+    </div>
+    <div class="damage-card" onclick="openModal('😴','Procrastination Mode','Menunda bukan berarti malas — biasanya itu rasa takut gagal yang menyamar. Mulai dengan 2-minute rule: kalau butuh kurang dari 2 menit, lakukan sekarang. Bangun momentum kecil.','anti-tunda')">
+      <div class="dc-emoji">😴</div>
+      <div class="dc-label">masalah 02</div>
+      <div class="dc-title">Procrastination Mode</div>
+      <div class="dc-body">niat ada, eksekusi nihil. klik untuk solusi.</div>
+    </div>
+    <div class="damage-card" onclick="openModal('🪞','Low Self-Worth','Kamu sudah terlalu lama meragukan diri sendiri. Coba ini: tulis 3 hal yang kamu lakukan dengan baik hari ini. Setiap hari. Otak akan mulai percaya apa yang sering ia lihat.','bangun kepercayaan')">
+      <div class="dc-emoji">🪞</div>
+      <div class="dc-label">masalah 03</div>
+      <div class="dc-title">Low Self-Worth</div>
+      <div class="dc-body">ragu sama diri sendiri. klik untuk solusi.</div>
+    </div>
+    <div class="damage-card" onclick="openModal('🔄','Comparison Trap','Membandingkan diri dengan orang lain adalah pencuri kebahagiaan terbesar. Ingat: kamu tidak tahu perjuangan di balik highlight reel orang lain. Fokus ke timeline-mu sendiri.','stay in your lane')">
+      <div class="dc-emoji">🔄</div>
+      <div class="dc-label">masalah 04</div>
+      <div class="dc-title">Comparison Trap</div>
+      <div class="dc-body">selalu ngebandingin diri. klik untuk solusi.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;" class="reveal">
+    <div class="note-card">
+      <div class="note-title">affirmasi</div>
+      <p style="color:#555;font-size:13px;line-height:1.7;">kamu tidak rusak. kamu cuma lagi dalam proses. dan proses itu sudah cukup.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AURA CLEANSE -->
+<section id="aura" class="full">
+  <div class="inner">
+    <div class="reveal">
+      <p class="sec-tag">langkah 02</p>
+      <h2 class="sec-title">cleanse the <em>aura</em></h2>
+      <p class="sec-body">lepas hal-hal yang sudah tidak serve you. setiap item di bawah adalah langkah pembersihan. klik untuk detail.</p>
+    </div>
+
+    <div class="aura-list reveal">
+      <div class="aura-item" onclick="openModal('🧹','Digital Detox','Mulai dengan unfollow akun yang bikin kamu ngerasa tidak cukup. Ganti dengan konten yang menginspirasi dan mendidik. Apa yang kamu konsumsi setiap hari membentuk siapa kamu.','cleanse feed-mu')">
+        <div class="aura-num">01</div>
+        <div class="aura-text">
+          <h3>Digital Detox</h3>
+          <p>bersihkan feed dari hal yang toxic. kurate ulang apa yang kamu konsumsi setiap hari.</p>
+          <span class="aura-pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="openModal('🤝','Relationship Audit','Lihat lingkaran pertemananmu. Ada yang selalu drain energimu? Ada yang tidak pernah mendukungmu? Kamu tidak harus cut off semua orang, tapi kamu berhak memberi energimu ke mereka yang worth it.','people cleanse')">
+        <div class="aura-num">02</div>
+        <div class="aura-text">
+          <h3>Relationship Audit</h3>
+          <p>siapa yang menambah energimu? siapa yang selalu drain kamu? saatnya jujur.</p>
+          <span class="aura-pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="openModal('💭','Thought Detox','Inner critic-mu bukan suaramu — itu akumulasi kritik orang lain yang kamu internalisasi. Mulai challenge pikiran negatif: \"apakah ini fakta atau asumsi?\" Kemudian ganti dengan narasi yang lebih adil.','mind cleanse')">
+        <div class="aura-num">03</div>
+        <div class="aura-text">
+          <h3>Thought Detox</h3>
+          <p>bersihkan self-talk yang toxic. ganti narasi lama yang sudah tidak relevan.</p>
+          <span class="aura-pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="openModal('🗂️','Environment Reset','Kamarmu, mejamu, tasmu — semua itu mempengaruhi mentalmu. Spend 20 menit beresin satu sudut hari ini. Lingkungan yang rapi memberi otak sinyal bahwa kamu in control.','space cleanse')">
+        <div class="aura-num">04</div>
+        <div class="aura-text">
+          <h3>Environment Reset</h3>
+          <p>space kamu mempengaruhi mood kamu. beresin lingkungan = beresin pikiran.</p>
+          <span class="aura-pill">klik untuk detail →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FORMULA -->
+<section id="formula" class="full">
+  <div class="inner">
+    <div class="reveal">
+      <p class="sec-tag" style="color:#555;">langkah 03</p>
+      <h2 class="sec-title">find your <em>formula</em></h2>
+      <p class="sec-body">ini bukan soal jadi sempurna. ini soal temukan apa yang works for you. klik kartu untuk explore.</p>
+    </div>
+
+    <div class="formula-grid reveal">
+      <div class="formula-card" onclick="openModal('🧠','Mental Fitness','Otakmu adalah otot. Latih dengan membaca 10 halaman per hari, journaling 5 menit, dan belajar hal baru setiap minggu. Konsistensi kecil mengalahkan intensitas sekali-sekali.','train your mind')">
+        <div class="fc-icon">🧠</div>
+        <div class="fc-title">Mental Fitness</div>
+        <div class="fc-body">latih pikiranmu seperti kamu latih tubuhmu. daily reps itu penting.</div>
+        <span class="fc-tag">explore →</span>
+      </div>
+      <div class="formula-card" onclick="openModal('💪','Physical Glow Up','Kamu tidak perlu gym mahal. 30 menit jalan kaki setiap hari sudah cukup. Tidur 7-8 jam. Minum air yang cukup. Basics ini sering diremehkan tapi powerful banget untuk mental clarity.','body routine')">
+        <div class="fc-icon">💪</div>
+        <div class="fc-title">Physical Glow Up</div>
+        <div class="fc-body">tubuh dan pikiran connect. jaga yang satu, yang lain ikut naik.</div>
+        <span class="fc-tag">explore →</span>
+      </div>
+      <div class="formula-card" onclick="openModal('📚','Skill Stack','Di era ini, kemampuan belajar adalah skill paling berharga. Pilih 1 skill yang mau kamu kuasai per bulan. Fokus. Dokumentasi progress-mu. Skill nyata memberi kepercayaan nyata.','keep learning')">
+        <div class="fc-icon">📚</div>
+        <div class="fc-title">Skill Stack</div>
+        <div class="fc-body">pilih satu skill per bulan. kuasai. ulangi. investasi diri terbaik.</div>
+        <span class="fc-tag">explore →</span>
+      </div>
+      <div class="formula-card" onclick="openModal('🎯','Goal Architecture','Mimpi besar butuh sistem kecil. Pecah tujuan jadi weekly targets. Setiap Minggu malam, review apa yang berjalan dan apa yang perlu diubah. Progress = proof kamu bisa.','build your system')">
+        <div class="fc-icon">🎯</div>
+        <div class="fc-title">Goal Architecture</div>
+        <div class="fc-body">bukan soal impian gede. soal sistem kecil yang dijalankan setiap hari.</div>
+        <span class="fc-tag">explore →</span>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;" class="reveal">
+      <div class="note-card" style="background:#1a1a1a; border-color:#333; color:var(--white);">
+        <div class="note-title" style="background:var(--lime);color:var(--black);">notes to self</div>
+        <div class="dot-item">
+          <div class="dot"></div>
+          <span style="color:#bbb; font-size:13px;">confidence</span>
+        </div>
+        <div class="dot-item">
+          <div class="dot"></div>
+          <span style="color:#bbb; font-size:13px;">berani ambil ruang</span>
+        </div>
+        <div class="dot-item">
+          <div class="dot"></div>
+          <span style="color:#bbb; font-size:13px;">turning plans into memories</span>
+        </div>
+        <div class="dot-item">
+          <div class="dot"></div>
+          <span style="color:#bbb; font-size:13px;">showing up for myself</span>
+        </div>
+        <div class="dot-item">
+          <div class="dot"></div>
+          <span style="color:#bbb; font-size:13px;">living what feels like me</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVE -->
+<section id="serve" class="full">
+  <div class="inner">
+    <div class="reveal">
+      <p class="sec-tag">langkah 04</p>
+      <h2 class="sec-title">practice the <em>serve</em></h2>
+      <p class="sec-body">masuk ruangan seperti kamu belong di sana. karena kamu memang belong. klik setiap langkah.</p>
+    </div>
+
+    <div class="serve-steps reveal">
+      <div class="serve-step" onclick="openModal('🚶','Walk Like You\'re Late to Something Important','Postur tubuh yang baik bukan soal kesombongan — itu soal self-respect. Angkat kepala. Bahu tarik ke belakang. Jalan dengan purpose. Orang lain merespons caramu hadir di ruangan.','posture check')">
+        <div class="ss-num">01</div>
+        <div class="ss-content">
+          <h3>Walk With Purpose</h3>
+          <div class="ss-body">masuk ruangan seperti kamu punya tempat di sana. klik untuk cara latihnya.</div>
+        </div>
+      </div>
+      <div class="serve-step" onclick="openModal('🗣️','Speak First','Kebiasaan berbicara duluan membangun kepercayaan diri lebih cepat daripada teknik apapun. Mulai kecil: sapa barista-mu. Tanya pertanyaan di meeting. Setiap suaramu yang terdengar memperkuat keyakinan bahwa kamu layak didengar.','speak up')">
+        <div class="ss-num">02</div>
+        <div class="ss-content">
+          <h3>Speak First, Doubt Later</h3>
+          <div class="ss-body">suaramu layak didengar. klik untuk cara mulai berbicara lebih percaya diri.</div>
+        </div>
+      </div>
+      <div class="serve-step" onclick="openModal('📸','Document Your Journey','Foto, jurnal, screenshot — rekam progressmu. Kamu akan lupa seberapa jauh kamu sudah berjalan. Melihat back kamu 6 bulan lalu adalah motivasi yang tidak bisa digantikan apapun.','your archive')">
+        <div class="ss-num">03</div>
+        <div class="ss-content">
+          <h3>Document the Journey</h3>
+          <div class="ss-body">rekam progressmu. foto. jurnal. kamu perlu bukti betapa jauhnya kamu sudah berjalan.</div>
+        </div>
+      </div>
+      <div class="serve-step" onclick="openModal('✨','Dress Like Your Future Self','Pakaian adalah komunikasi non-verbal. Kamu tidak perlu mahal — tapi kenakan sesuatu yang bikin kamu merasa kuat setiap hari. Fake it sampai jadi familiar.','style up')">
+        <div class="ss-num">04</div>
+        <div class="ss-content">
+          <h3>Dress Like Your Best Self</h3>
+          <div class="ss-body">kenakan apa yang bikin kamu merasa powerful. klik untuk filosofinya.</div>
+        </div>
+      </div>
+      <div class="serve-step" onclick="openModal('🌙','Protect Your Energy','Bilang tidak adalah bentuk self-care. Kamu tidak harus attend setiap argument. Kamu tidak harus ada untuk semua orang. Guard your time dan energimu seperti aset paling berharga.','set boundaries')">
+        <div class="ss-num">05</div>
+        <div class="ss-content">
+          <h3>Protect Your Energy</h3>
+          <div class="ss-body">no adalah kalimat lengkap. klik untuk belajar set boundaries tanpa guilt.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONGRATS -->
+<section id="congrats" class="full">
+  <div class="congrats-title reveal">congrats,<br>now go<br>start.</div>
+  <p class="congrats-sub reveal">kamu sudah punya semua yang kamu butuhkan. satu langkah kecil hari ini lebih berarti dari rencana sempurna yang tidak pernah dimulai.</p>
+  <a href="#hero" class="congrats-btn reveal">mulai dari awal ↑</a>
+</section>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+  });
+  function animTrail() {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.transform = `translate(${tx}px, ${ty}px) translate(-50%, -50%)`;
+    requestAnimationFrame(animTrail);
+  }
+  animTrail();
+
+  // Modal
+  function openModal(emoji, title, body, tag) {
+    document.getElementById('modalEmoji').textContent = emoji;
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalBody').textContent = body;
+    document.getElementById('modalTag').textContent = tag;
+    document.getElementById('modal').classList.add('open');
+  }
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
